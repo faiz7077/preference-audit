@@ -59,6 +59,9 @@ python label.py             # open http://127.0.0.1:8765
 python report.py            # works only once every pair is labelled
 ```
 
+To make a second set with none of the same pairs, move the first set to another folder and run
+`python sample.py --exclude <folder>/key.jsonl`.
+
 The report gives agreement with the benchmark, consistency on repeated pairs, and how often you chose the left or the
 longer answer. Labels written by an AI can be compared, but are always reported separately from human ones.
 

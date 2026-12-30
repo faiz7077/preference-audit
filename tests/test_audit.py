@@ -39,6 +39,12 @@ def test_repeats_swap_sides():
     assert len(repeats) == 3 and all(k["chosen"] != first[k["bench_id"]] for k in repeats)
 
 
+def test_second_set_shares_no_pairs_or_numbers_with_the_first():
+    items, keys = sample.build(ROWS, {"x": 4, "y": 4}, repeats=3, used=KEYS)
+    assert not {k["bench_id"] for k in keys} & {k["bench_id"] for k in KEYS}
+    assert not {i["n"] for i in items} & {i["n"] for i in ITEMS} and [i["n"] for i in items] == [k["n"] for k in keys]
+
+
 def test_report_for_a_labeller_who_always_agrees():
     result = report.analyse(ITEMS, KEYS, answers(lambda k: k["chosen"]))
     assert result["agree"] == (8, 8) and result["consistent"] == (3, 3)
